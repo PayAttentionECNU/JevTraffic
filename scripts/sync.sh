@@ -4,7 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REMOTE=${REMOTE:-user@host}
+# The server address is not in the repo: set REMOTE (user@host) and PORT in the environment or in .sync.env (git-ignored).
+if [ -f .sync.env ]; then . ./.sync.env; fi
+: "${REMOTE:?set REMOTE=user@host in the environment or in .sync.env}"
 PORT=${PORT:-22}
 DIR=${DIR:-zzy/JevTraffic}
 
@@ -13,7 +15,7 @@ if [ "${1:-}" = "--pull" ]; then
   exit 0
 fi
 rsync -az --delete -e "ssh -p $PORT" \
-  --exclude .git/ --exclude .venv/ --exclude __pycache__/ --exclude records/ --exclude results/ --exclude logs/ \
+  --exclude .git/ --exclude .sync.env --exclude .venv/ --exclude __pycache__/ --exclude records/ --exclude results/ --exclude logs/ \
   --exclude '/dl_*.log' --exclude /ckpt/ --exclude /data/finetune/ --exclude /data/sumo_finetune/ --exclude /data/sumo_unitsa/ \
   --exclude 'third_party/USTBench/CityFlow/build/' --exclude '*.egg-info/' \
   --exclude /third_party/TransSimHub/docs/ --exclude /third_party/TransSimHub/examples/ \
