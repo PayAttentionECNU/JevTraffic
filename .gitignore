@@ -20,3 +20,4 @@ jev-module-study/*
 # docs: only feature documentation is tracked; reports and slides stay local
 docs/*
 !docs/分层情景记忆.md
+!docs/相关工作.md
