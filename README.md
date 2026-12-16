@@ -1,4 +1,4 @@
-# JevTraffic
+# <img src="assets/icon.png" alt="JevTraffic icon" width="32" height="32"> JevTraffic
 
 Use **Jev-style "System One" typed decision models** for traffic signal control (TSC). First version: an open-source,
 self-hosted implementation (we do **not** call TypeSafe's official Jev API), evaluated on the
