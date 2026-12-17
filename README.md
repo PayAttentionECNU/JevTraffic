@@ -4,6 +4,15 @@ Traffic signal control with **Jev-style typed decision models**: the controller 
 ("which phase next?", "keep or switch?") and reads the answer probabilities from **one forward pass**, without
 generating text. This is an open-source, self-hosted implementation; it does not call TypeSafe's Jev API.
 
+<div align="center">
+<img alt="JevTraffic overview" src="assets/main.png" width="100%"/>
+</div>
+
+(a) Each control step reads the intersection, adds memory context, makes a situation-aware decision and keeps or
+switches the phase. (b) Short-term memory holds the last five observations; long-term memory retrieves matching local
+cases from prior days, backing off from specific to broad keys. (c) An event trigger asks Jev to classify the situation;
+priority vehicles override the phase, otherwise Jev chooses with blocked lanes masked. Both queries share one model.
+
 | | Generative LLM agent ("System Two") | Jev-style agent ("System One") |
 |---|---|---|
 | Output | free-text reasoning, then parse an answer | probability over a closed set of options |
